@@ -4,7 +4,7 @@ Clean, minimal, **low-RAM** (~600â€“900 MB idle) Hyprland (`0.57+` Lua) setup â€
 
 ## Fresh Arch PC install
 ```bash
-git clone <your-repo-url> ~/Projects/zen-hypr
+git clone https://github.com/Sagar-Tarak/zen-hypr.git ~/Projects/zen-hypr
 cd ~/Projects/zen-hypr
 chmod +x install.sh
 ./install.sh --packages --with-dunst
