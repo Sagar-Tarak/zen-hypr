@@ -3,6 +3,13 @@
 Clean, minimal, **low-RAM** (~600–900 MB idle) Hyprland (`0.57+` Lua) setup — no Omarchy bloat.
 
 ## Fresh Arch PC install
+
+### One-line install
+```bash
+curl -fsSL https://raw.githubusercontent.com/Sagar-Tarak/zen-hypr/main/bootstrap.sh | bash
+```
+
+### Manual install
 ```bash
 git clone https://github.com/Sagar-Tarak/zen-hypr.git ~/Projects/zen-hypr
 cd ~/Projects/zen-hypr
