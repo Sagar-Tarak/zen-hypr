@@ -11,7 +11,7 @@ enables Bluetooth and EarlyOOM.
 
 ### One-line install (desktop + dev tools + configs)
 ```bash
-(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/Sagar-Tarak/zen-hypr/main/bootstrap.sh | bash)
+curl -fsSL https://raw.githubusercontent.com/Sagar-Tarak/zen-hypr/main/bootstrap.sh | bash
 ```
 
 ### Manual install
