@@ -72,6 +72,7 @@ if [ "$WITH_DEV" -eq 0 ] || [ "$WITH_PACKAGES" -eq 1 ] || [ "$WITH_DUNST" -eq 1 
   link_item "$WAYBAR_CONFIG" "$CONFIG_DIR/waybar/config.jsonc"
   link_item "$REPO_DIR/waybar/layout-menu.sh" "$CONFIG_DIR/waybar/layout-menu.sh"
   link_item "$REPO_DIR/rofi/hypr.rasi"      "$CONFIG_DIR/rofi/hypr.rasi"
+  link_item "$REPO_DIR/rofi/power.rasi"     "$CONFIG_DIR/rofi/power.rasi"
   link_item "$REPO_DIR/gtk/Zen-Hypr" "${XDG_DATA_HOME:-$HOME/.local/share}/themes/Zen-Hypr"
 
   if [ "$WITH_DUNST" -eq 1 ]; then

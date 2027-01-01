@@ -2,14 +2,12 @@
 set -euo pipefail
 
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
-theme='window { width: 420px; } inputbar { children: [prompt]; } prompt { text-color: @accent; font: "Sans Bold 12"; } element { children: [element-text]; }'
-menu=(rofi -dmenu -no-custom -format i -config "$config_dir/rofi/hypr.rasi")
+menu=(rofi -dmenu -no-custom -format i -theme "$config_dir/rofi/power.rasi")
 
 case "${1:-menu}" in
     menu)
-        actions=(Lock Suspend 'Log out' Restart 'Shut down')
-        choice=$(printf '%s\n' "${actions[@]}" | "${menu[@]}" -p 'Power menu' \
-            -theme-str "$theme listview { lines: 5; }") || exit 0
+        actions=(Lock Suspend 'Log out' Restart 'Shut down' Cancel)
+        choice=$(printf '%s\n' "${actions[@]}" | "${menu[@]}" -u 3,4) || exit 0
         case "$choice" in
             0) action=lock ;;
             1) action=suspend ;;
@@ -36,8 +34,8 @@ case "$action" in
     poweroff) label='Shut down' ;;
 esac
 
-choice=$(printf '%s\n' Cancel "$label" | "${menu[@]}" -p "$label?" -selected-row 0 \
-    -theme-str "$theme listview { lines: 2; }") || exit 0
+choice=$(printf '%s\n' Cancel "$label" | "${menu[@]}" -selected-row 0 -u 1 \
+    -theme-str 'window { width: 300px; } listview { lines: 1; columns: 2; }') || exit 0
 [[ "$choice" == 1 ]] || exit 0
 
 case "$action" in

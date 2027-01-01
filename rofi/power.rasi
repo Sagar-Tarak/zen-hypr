@@ -1,0 +1,71 @@
+configuration {
+    kb-move-char-back: "Control+b";
+    kb-move-char-forward: "Control+f";
+    kb-row-left: "Left,Control+Page_Up";
+    kb-row-right: "Right,Control+Page_Down";
+}
+
+* {
+    panel: #23241f;
+    line: #404238;
+    text: #e9e6dc;
+    accent: #b7c3a2;
+    selection: #30352c;
+    warning: #e5a49a;
+    background-color: transparent;
+    text-color: @text;
+    font: "Sans 11";
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 420px;
+    background-color: @panel;
+    border: 1px solid;
+    border-color: @line;
+    border-radius: 8px;
+}
+
+mainbox {
+    children: [listview];
+    padding: 12px;
+}
+
+listview {
+    lines: 2;
+    columns: 3;
+    flow: horizontal;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    children: [element-text];
+    padding: 10px 8px;
+    border: 1px solid;
+    border-color: transparent;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: @selection;
+    border-color: @accent;
+}
+
+element normal.urgent, element alternate.urgent, element selected.urgent {
+    text-color: @warning;
+}
+
+element selected.urgent {
+    background-color: @selection;
+    border-color: @warning;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color: inherit;
+}
+
+?import "zen-wallpaper-colors.rasi"
