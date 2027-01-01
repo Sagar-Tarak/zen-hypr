@@ -1,0 +1,35 @@
+# Minimal, low-RAM Hyprland Wayland stack (official Arch repos)
+# Core compositor & portals
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# Bar, wallpaper, lock & idle
+waybar
+hyprpaper
+hyprlock
+hypridle
+
+# Launcher, notifications & auth
+rofi
+dunst
+polkit-gnome
+
+# Clipboard & screenshots
+wl-clipboard
+cliphist
+grim
+slurp
+satty
+
+# Desktop essentials
+ghostty
+thunar
+network-manager-applet
+blueman
+pavucontrol
+brightnessctl
+playerctl
+gnome-keyring
+earlyoom
+ttf-jetbrains-mono-nerd
