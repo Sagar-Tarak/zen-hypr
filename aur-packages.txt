@@ -1,0 +1,2 @@
+# Optional AUR packages (installed automatically if yay or paru is available)
+brave-origin-bin

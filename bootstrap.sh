@@ -25,9 +25,9 @@ else
   git clone "$REPO_URL" "$TARGET_DIR"
 fi
 
-echo "==> Running install.sh --packages --with-dunst..."
+echo "==> Running install.sh --all (Hyprland + dev tools + configs)..."
 chmod +x "$TARGET_DIR/install.sh"
-"$TARGET_DIR/install.sh" --packages --with-dunst </dev/tty
+"$TARGET_DIR/install.sh" --all </dev/tty
 
 echo ""
 echo "==> zen-hypr installed! Log out and pick Hyprland at your login screen."

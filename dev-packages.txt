@@ -1,0 +1,44 @@
+# Everyday dev & CLI tools (official Arch repos, zero idle RAM overhead)
+# Editors
+neovim
+zed
+tree-sitter-cli
+
+# Git / GitHub / GitLab
+git
+git-delta
+github-cli
+glab
+lazygit
+
+# Docker
+docker
+docker-compose
+docker-buildx
+lazydocker
+
+# Shell & CLI productivity
+starship
+fzf
+fd
+ripgrep
+eza
+bat
+zoxide
+tmux
+jq
+btop
+duf
+tldr
+
+# Media, docs, archives & net
+mpv
+zathura
+zathura-pdf-mupdf
+obsidian
+7zip
+unzip
+zip
+wget
+openssh
+postgresql-libs
