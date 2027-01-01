@@ -1,11 +1,15 @@
-background-opacity = 0.85
-background-blur = 20
+background-opacity = 0.92
+background-blur = false
 window-decoration = none
 gtk-titlebar = false
 resize-overlay = never
 window-show-tab-bar = auto
 font-family = JetBrainsMono Nerd Font
 theme = Catppuccin Mocha
+background = #191a17
+foreground = #e9e6dc
 font-size = 12
 window-padding-x = 8
 window-padding-y = 6
+window-padding-balance = equal
+window-padding-color = extend-always

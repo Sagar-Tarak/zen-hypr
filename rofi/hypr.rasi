@@ -1,68 +1,109 @@
 configuration {
     modi: "drun,run";
     show-icons: true;
-    font: "JetBrainsMono Nerd Font 12";
-    display-drun: "Apps";
-    display-run: "Run";
+    font: "Sans 12";
     drun-display-format: "{name}";
 }
 
 * {
-    bg: #1a1b26;
-    bg-alt: #24283b;
-    fg: #c0caf5;
-    accent: #7aa2f7;
-    muted: #565f89;
+    panel: #23241f;
+    line: #404238;
+    text: #e9e6dc;
+    muted: #b0b0a1;
+    accent: #b7c3a2;
+    selection: #30352c;
     background-color: transparent;
-    text-color: @fg;
+    text-color: @text;
 }
 
 window {
-    width: 520px;
-    background-color: @bg;
-    border: 2px solid;
-    border-color: @accent;
-    border-radius: 10px;
-    padding: 12px;
+    location: north;
+    anchor: north;
+    y-offset: 20%;
+    width: 560px;
+    background-color: @panel;
+    border: 1px solid;
+    border-color: @line;
+    border-radius: 13px;
+}
+
+mainbox {
+    padding: 6px;
 }
 
 inputbar {
-    background-color: @bg-alt;
-    border-radius: 6px;
-    padding: 8px 10px;
-    margin: 0 0 10px 0;
-    children: [prompt, entry];
+    padding: 11px 11px;
+    margin: 0 0 3px 0;
+    border: 0 0 1px 0;
+    border-color: @line;
+    spacing: 10px;
+    children: [icon-search, entry];
 }
 
-prompt {
-    text-color: @accent;
-    margin: 0 8px 0 0;
+icon-search {
+    filename: "system-search-symbolic";
+    size: 16px;
+    expand: false;
+    vertical-align: 0.5;
+    tint: @accent;
 }
 
 entry {
-    placeholder: "Search...";
+    text-color: @text;
+    cursor-color: @accent;
+    font: "Noto Sans CJK JP 14";
+    placeholder: "検索";
     placeholder-color: @muted;
 }
 
 listview {
-    lines: 8;
+    border: 0;
+    padding: 0;
+    lines: 6;
     columns: 1;
     fixed-height: false;
-    spacing: 4px;
+    spacing: 1px;
     scrollbar: false;
 }
 
 element {
-    padding: 6px 10px;
+    padding: 6px 11px;
+    spacing: 9px;
     border-radius: 6px;
+    children: [element-icon, element-text];
 }
 
-element selected {
-    background-color: @bg-alt;
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @text;
+}
+
+element normal.active, element alternate.active {
+    background-color: transparent;
     text-color: @accent;
 }
 
-element-icon {
-    size: 20px;
-    margin: 0 10px 0 0;
+element normal.urgent, element alternate.urgent {
+    background-color: transparent;
+    text-color: #e5a49a;
 }
+
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @selection;
+    text-color: #f4f0e6;
+}
+
+element-icon {
+    size: 18px;
+    vertical-align: 0.5;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    highlight: bold;
+    vertical-align: 0.5;
+}
+
+?import "zen-wallpaper-colors.rasi"

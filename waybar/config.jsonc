@@ -1,56 +1,108 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 30,
-  "spacing": 6,
-  "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["clock"],
-  "modules-right": ["pulseaudio", "cpu", "memory", "battery", "tray"],
-
+  "height": 32,
+  "spacing": 0,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "battery",
+    "custom/dnd",
+    "tray"
+  ],
   "hyprland/workspaces": {
     "disable-scroll": false,
     "all-outputs": true,
-    "format": "{name}"
+    "format": "{icon}",
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "9": "九",
+      "10": "十",
+      "default": "·"
+    },
+    "tooltip": true,
+    "tooltips": {
+      "1": "Workspace 1",
+      "2": "Workspace 2",
+      "3": "Workspace 3",
+      "4": "Workspace 4",
+      "5": "Workspace 5",
+      "6": "Workspace 6",
+      "7": "Workspace 7",
+      "8": "Workspace 8",
+      "9": "Workspace 9",
+      "10": "Workspace 10"
+    }
   },
-
-  "hyprland/window": {
-    "max-length": 50,
-    "separate-outputs": true
-  },
-
   "clock": {
-    "format": "{:%a %d %b  %H:%M}",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    "format": "{0:%I:%M} <span size=\"small\">{0:%p}</span>",
+    "tooltip-format": "<b>{:%A, %d %B %Y}</b>\n<tt><small>{calendar}</small></tt>"
   },
-
   "pulseaudio": {
-    "format": "VOL {volume}%",
-    "format-muted": "MUTED",
-    "on-click": "pavucontrol"
+    "format": "{icon}",
+    "format-muted": "󰖁",
+    "on-click": "pavucontrol",
+    "format-icons": {
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "tooltip-format": "{desc} · {volume}%"
   },
-
-  "cpu": {
-    "format": "CPU {usage}%",
-    "interval": 3
-  },
-
-  "memory": {
-    "format": "RAM {used:0.1f}G",
-    "interval": 3
-  },
-
   "battery": {
     "states": {
       "warning": 30,
       "critical": 15
     },
-    "format": "BAT {capacity}%",
-    "format-charging": "CHG {capacity}%",
-    "format-plugged": "AC {capacity}%"
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰁹"
+    ]
   },
-
   "tray": {
-    "icon-size": 15,
+    "icon-size": 14,
     "spacing": 8
+  },
+  "fixed-center": true,
+  "margin-top": 8,
+  "margin-left": 14,
+  "margin-right": 14,
+  "margin-bottom": 3,
+  "custom/dnd": {
+    "exec": "case \"$(dunstctl is-paused 2>/dev/null)\" in true) printf '%s\\n' '{\"text\":\"󰂛\",\"class\":\"paused\",\"tooltip\":\"Do Not Disturb is on\\nLeft-click: Toggle Do Not Disturb\\nRight-click: Show last notification\"}' ;; false) printf '%s\\n' '{\"text\":\"󰂚\",\"class\":\"ready\",\"tooltip\":\"Notifications are on\\nLeft-click: Toggle Do Not Disturb\\nRight-click: Show last notification\"}' ;; *) printf '%s\\n' '{\"text\":\"󰂚\",\"class\":\"unavailable\",\"tooltip\":\"Notification service unavailable\"}' ;; esac",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "exec-on-event": false,
+    "on-click": "dunstctl set-paused toggle; kill -s RTMIN+8 \"$PPID\"",
+    "on-click-right": "dunstctl history-pop"
   }
 }

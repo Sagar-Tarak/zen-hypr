@@ -1,0 +1,77 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color zen_window #23241f;
+@define-color zen_view #1c1d1a;
+@define-color zen_control #2c2e26;
+@define-color zen_border #404238;
+@define-color zen_text #e9e6dc;
+@define-color zen_muted #b0b0a1;
+@define-color zen_accent #b7c3a2;
+@define-color zen_selection #353a2e;
+
+window.background,
+dialog.background,
+thunar,
+toolbar,
+menubar,
+statusbar,
+headerbar,
+.titlebar {
+  background-color: @zen_window;
+  background-image: none;
+  color: @zen_text;
+  border-color: @zen_border;
+}
+
+.view,
+treeview.view,
+iconview.view {
+  background-color: @zen_view;
+  color: @zen_text;
+}
+
+scrolledwindow.sidebar,
+.sidebar,
+.sidebar .view {
+  background-color: @zen_window;
+  color: @zen_muted;
+}
+
+.view:selected,
+treeview.view:selected,
+iconview.view:selected,
+.sidebar .view:selected,
+row:selected {
+  background-color: @zen_selection;
+  color: @zen_text;
+}
+
+button,
+entry,
+combobox button {
+  background-color: @zen_control;
+  background-image: none;
+  color: @zen_text;
+  border-color: @zen_border;
+}
+
+button:hover,
+button:checked,
+combobox button:hover {
+  background-color: @zen_selection;
+}
+
+entry:focus {
+  border-color: @zen_accent;
+  box-shadow: none;
+}
+
+entry selection {
+  background-color: @zen_selection;
+  color: @zen_text;
+}
+
+separator,
+paned > separator {
+  background-color: @zen_border;
+}

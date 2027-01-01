@@ -11,6 +11,11 @@ if ! command -v pacman >/dev/null 2>&1; then
   exit 1
 fi
 
+if ! ( : </dev/tty ) 2>/dev/null; then
+  echo "Error: run the installer from a logged-in terminal so pacman can prompt." >&2
+  exit 1
+fi
+
 if ! command -v git >/dev/null 2>&1; then
   echo "==> Installing git..."
   sudo pacman -S --needed git </dev/tty
@@ -26,8 +31,7 @@ else
 fi
 
 echo "==> Running install.sh --all (Hyprland + dev tools + configs)..."
-chmod +x "$TARGET_DIR/install.sh"
-"$TARGET_DIR/install.sh" --all </dev/tty
+bash "$TARGET_DIR/install.sh" --all </dev/tty
 
 echo ""
-echo "==> zen-hypr installed! Log out and pick Hyprland at your login screen."
+echo "==> zen-hypr installed! Log in on a TTY and run start-hyprland, or choose Hyprland in a compatible login manager."

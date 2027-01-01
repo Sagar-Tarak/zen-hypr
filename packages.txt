@@ -7,12 +7,17 @@ xdg-desktop-portal-gtk
 # Bar, wallpaper, lock & idle
 waybar
 hyprpaper
+python-gobject
+python-cairo
+imagemagick
 hyprlock
 hypridle
 
 # Launcher, notifications & auth
 rofi
+jq
 dunst
+libnotify
 polkit-gnome
 
 # Clipboard & screenshots
@@ -25,7 +30,9 @@ satty
 # Desktop essentials
 ghostty
 thunar
+xdg-utils
 network-manager-applet
+bluez
 blueman
 pavucontrol
 brightnessctl
@@ -33,3 +40,4 @@ playerctl
 gnome-keyring
 earlyoom
 ttf-jetbrains-mono-nerd
+noto-fonts-cjk

@@ -1,7 +1,7 @@
 # Shared git config (set your personal name/email in ~/.config/git/local)
 
 [include]
-	path = ~/.config/git/local
+	path = local
 
 [alias]
 	co = checkout

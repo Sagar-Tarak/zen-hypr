@@ -1,3 +1,5 @@
 hypr/local.lua
 hypr/wallpaper.png
 *.bak
+__pycache__/
+*.pyc
