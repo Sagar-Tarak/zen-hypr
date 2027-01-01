@@ -1,11 +1,11 @@
-# hypr-dotfiles
+# zen-hypr
 
 Clean, minimal, **low-RAM** (~600–900 MB idle) Hyprland (`0.57+` Lua) setup — no Omarchy bloat.
 
 ## Fresh Arch PC install
 ```bash
-git clone <your-repo-url> ~/Projects/hypr-dotfiles
-cd ~/Projects/hypr-dotfiles
+git clone <your-repo-url> ~/Projects/zen-hypr
+cd ~/Projects/zen-hypr
 chmod +x install.sh
 ./install.sh --packages --with-dunst
 ```
